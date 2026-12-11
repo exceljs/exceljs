@@ -14,6 +14,16 @@ const expectations = [
     tests: ['render', 'renderIn', 'parse'],
   },
   {
+    title: 'literal OOXML escapes in text',
+    create() {
+      return new SharedStringXform();
+    },
+    preparedModel: 'code=_x0041_, prefix=_x005F_x0042_, lower=_x00af_',
+    xml: '<si><t>code=_x005F_x0041_, prefix=_x005F_x005F_x005F_x0042_, lower=_x005F_x00af_</t></si>',
+    parsedModel: 'code=_x0041_, prefix=_x005F_x0042_, lower=_x00af_',
+    tests: ['render', 'renderIn', 'parse'],
+  },
+  {
     title: 'rich text',
     create() {
       return new SharedStringXform();
