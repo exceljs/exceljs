@@ -27,12 +27,12 @@ const readdir = manifest(readdirEntry);
 
 assert.strictEqual(manifest(archiverEntry).data.version, '8.0.0');
 assert.strictEqual(readdir.data.version, '3.0.0');
-assert.strictEqual(manifest(minimatchEntry).data.version, '11.0.1');
+assert.strictEqual(manifest(minimatchEntry).data.version, '11.0.10');
 assert.strictEqual(manifest(minimatchRequire.resolve('brace-expansion')).data.version, '5.0.12');
-assert.ok(['^10.2.2', '11.0.1'].includes(readdir.data.dependencies.minimatch));
+assert.ok(['^10.2.2', '11.0.10'].includes(readdir.data.dependencies.minimatch));
 
 // Bundled dependencies must declare the patched range because consumer overrides do not apply here.
-readdir.data.dependencies.minimatch = '11.0.1';
+readdir.data.dependencies.minimatch = '11.0.10';
 fs.writeFileSync(readdir.filename, `${JSON.stringify(readdir.data, null, 2)}\n`);
 
 // npm's hidden lock caches dependency manifests even when their contents change.

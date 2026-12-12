@@ -43,12 +43,12 @@ streaming parser (`unzip.Parse`) is used, never the `Extract()` /
 with a 40-line internal v4 generator.
 
 The streaming writer uses Archiver 8.0.0. Its dependency tree is bundled into
-the npm package with `readdir-glob` using minimatch 11.0.1 and brace-expansion
+the npm package with `readdir-glob` using minimatch 11.0.10 and brace-expansion
 5.0.12 or newer. This addresses the reported minimatch amplification and
 brace-expansion recursion/ReDoS findings on the Archiver paths. Bundling is
 required because npm ignores a library's overrides when installing it as a
 dependency. The `prepack` script checks the tested dependency versions and
-updates the bundled `readdir-glob` manifest to declare minimatch 11.0.1;
+updates the bundled `readdir-glob` manifest to declare minimatch 11.0.10;
 its source and license are unchanged. Consumers do not need to configure
 overrides themselves. Release packages must be built with lifecycle scripts
 enabled; run `npm ci`, `npm run build`, and `npm run test:package` before publishing.

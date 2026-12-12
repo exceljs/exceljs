@@ -1,6 +1,6 @@
 {
   "name": "@andreeewill/exceljs",
-  "version": "6.0.0",
+  "version": "6.0.2",
   "description": "Excel Workbook Manager - Read and Write xlsx and csv Files. Security-patched fork of exceljs.",
   "private": false,
   "license": "MIT",
@@ -119,8 +119,9 @@
     "archiver"
   ],
   "overrides": {
+    "minimatch@3": "3.1.5",
     "readdir-glob": {
-      "minimatch": "11.0.1"
+      "minimatch": "11.0.10"
     }
   },
   "devDependencies": {

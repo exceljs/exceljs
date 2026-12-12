@@ -133,7 +133,7 @@ async function main() {
   assert.strictEqual(packageVersion(archiverEntry), '8.0.0');
   assert.strictEqual(
     readdirRequire('minimatch/package.json').version,
-    '11.0.1'
+    '11.0.10'
   );
   assert.strictEqual(
     packageVersion(minimatchRequire.resolve('brace-expansion')),
