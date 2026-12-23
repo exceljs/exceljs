@@ -102,8 +102,8 @@
     "jszip": "^3.10.1",
     "readable-stream": "^3.6.0",
     "saxes": "^5.0.1",
-    "tmp": "^0.2.0",
-    "unzipper": "^0.10.11",
+    "tmp": "^0.2.7",
+    "unzipper": "^0.12.5",
     "uuid": "^8.3.0"
   },
   "devDependencies": {
@@ -145,5 +145,18 @@
     "sax": "^1.2.4",
     "ts-node": "^8.10.2",
     "typescript": "^3.9.7"
+  },
+  "overrides": {
+    "braces": "^3.0.3",
+    "micromatch": "^4.0.8",
+    "decode-uri-component": "^0.5.1",
+    "flatted": "^3.6.1",
+    "tmp": "$tmp",
+    "minimatch": "^3.1.5",
+    "js-yaml": "^3.15.3",
+    "http-cache-semantics": "^4.3.0",
+    "@typescript-eslint/typescript-estree": {
+      "semver": "^6.3.2"
+    }
   }
 }
