@@ -1,6 +1,8 @@
 # ExcelJS
 
-[![Build Status](https://github.com/exceljs/exceljs/actions/workflows/tests.yml/badge.svg?branch=master&event=push)](https://github.com/exceljs/exceljs/actions/workflows/tests.yml)
+[![Build Status](https://github.com/HardCodeVibes/exceljs/actions/workflows/tests.yml/badge.svg?branch=hcv-main&event=push)](https://github.com/HardCodeVibes/exceljs/actions/workflows/tests.yml)
+
+> **Maintained fork.** This is `@hardcodevibes/exceljs`, a fork of [exceljs/exceljs](https://github.com/exceljs/exceljs) by Guyon Roche and contributors. It is not affiliated with the original project.
 
 Read, manipulate and write spreadsheet data and styles to XLSX and JSON.
 
@@ -13,7 +15,7 @@ Reverse engineered from Excel spreadsheet files as a project.
 # Installation
 
 ```shell
-npm install exceljs
+npm install @hardcodevibes/exceljs
 ```
 
 # New Features!
@@ -177,7 +179,7 @@ To be clear, all contributions added to this library will be included in the lib
 # Importing[⬆](#contents)<!-- Link generated with jump2header -->
 
 ```javascript
-const ExcelJS = require('exceljs');
+const ExcelJS = require('@hardcodevibes/exceljs');
 ```
 
 ## ES5 Imports[⬆](#contents)<!-- Link generated with jump2header -->
@@ -185,7 +187,7 @@ const ExcelJS = require('exceljs');
 To use the ES5 transpiled code, for example for node.js versions older than 10, use the dist/es5 path.
 
 ```javascript
-const ExcelJS = require('exceljs/dist/es5');
+const ExcelJS = require('@hardcodevibes/exceljs/dist/es5');
 ```
 
 **Note:** The ES5 build has an implicit dependency on a number of polyfills which are no longer
@@ -203,7 +205,7 @@ require('core-js/modules/es.symbol');
 require('core-js/modules/es.symbol.async-iterator');
 require('regenerator-runtime/runtime');
 
-const ExcelJS = require('exceljs/dist/es5');
+const ExcelJS = require('@hardcodevibes/exceljs/dist/es5');
 ```
 
 For IE 11, you'll also need a polyfill to support unicode regex patterns. For example,

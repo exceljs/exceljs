@@ -1,0 +1,96 @@
+name: Release
+
+on:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  verify:
+    name: Verify and pack
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    outputs:
+      npm_tag: ${{ steps.check.outputs.npm_tag }}
+      prerelease: ${{ steps.check.outputs.prerelease }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+          package-manager-cache: false
+      - name: Derive version from tag
+        id: check
+        run: node .github/scripts/release-check.js
+        env:
+          RELEASE_TAG: ${{ github.ref_name }}
+      - name: Check that the commit is on hcv-main
+        run: |
+          if ! git merge-base --is-ancestor "$GITHUB_SHA" origin/hcv-main; then
+            echo "::error::Tagged commit is not on hcv-main"
+            exit 1
+          fi
+      - name: Write version to package.json and lockfile
+        run: npm version "$VERSION" --no-git-tag-version --allow-same-version --ignore-scripts
+        env:
+          VERSION: ${{ steps.check.outputs.version }}
+      - run: npm ci
+      - run: npm test
+      - run: npm run test:dist
+      - run: npm pack
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: package
+          path: '*.tgz'
+          if-no-files-found: error
+
+  stage:
+    name: Stage on npm
+    needs: verify
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      id-token: write
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: package
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+          registry-url: https://registry.npmjs.org
+          package-manager-cache: false
+      # Stable versions get no --tag, so npm refuses to move "latest" backwards.
+      - run: npm stage publish ./*.tgz --access public --ignore-scripts ${NPM_TAG:+--tag "$NPM_TAG"}
+        env:
+          NPM_TAG: ${{ needs.verify.outputs.npm_tag }}
+
+  release:
+    name: Draft GitHub release
+    needs: [verify, stage]
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: package
+      - run: >
+          gh release create "$RELEASE_TAG" ./*.tgz
+          --draft --verify-tag --generate-notes
+          --title "$RELEASE_TAG" --prerelease="$PRERELEASE"
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          RELEASE_TAG: ${{ github.ref_name }}
+          PRERELEASE: ${{ needs.verify.outputs.prerelease }}

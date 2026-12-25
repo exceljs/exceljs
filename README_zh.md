@@ -4,6 +4,8 @@
 [![Code Quality: Javascript](https://img.shields.io/lgtm/grade/javascript/g/exceljs/exceljs.svg?logo=lgtm&logoWidth=18)](https://lgtm.com/projects/g/exceljs/exceljs/context:javascript)
 [![Total Alerts](https://img.shields.io/lgtm/alerts/g/exceljs/exceljs.svg?logo=lgtm&logoWidth=18)](https://lgtm.com/projects/g/exceljs/exceljs/alerts)
 
+> **维护分支。** 这是 `@hardcodevibes/exceljs`，[exceljs/exceljs](https://github.com/exceljs/exceljs) 的一个分支，与原项目无隶属关系。
+
 读取，操作并写入电子表格数据和样式到 XLSX 和 JSON 文件。
 
 一个 Excel 电子表格文件逆向工程项目。
@@ -11,7 +13,7 @@
 # 安装
 
 ```shell
-npm install exceljs
+npm install @hardcodevibes/exceljs
 ```
 
 # 新的功能!
@@ -173,7 +175,7 @@ npm install exceljs
 # 导入[⬆](#目录)<!-- Link generated with jump2header -->
 
 ```javascript
-const ExcelJS = require('exceljs');
+const ExcelJS = require('@hardcodevibes/exceljs');
 ```
 
 ## ES5 导入[⬆](#目录)<!-- Link generated with jump2header -->
@@ -181,7 +183,7 @@ const ExcelJS = require('exceljs');
 要使用 ES5 编译代码，请使用 *dist/es5* 路径。
 
 ```javascript
-const ExcelJS = require('exceljs/dist/es5');
+const ExcelJS = require('@hardcodevibes/exceljs/dist/es5');
 ```
 
 **注意：**ES5 版本对许多 polyfill 都具有隐式依赖，而 exceljs 不再明确添加。
@@ -197,7 +199,7 @@ require('core-js/modules/es.symbol');
 require('core-js/modules/es.symbol.async-iterator');
 require('regenerator-runtime/runtime');
 
-const ExcelJS = require('exceljs/dist/es5');
+const ExcelJS = require('@hardcodevibes/exceljs/dist/es5');
 ```
 
 对于 IE 11，您还需要一个 polyfill 以支持 unicode regex 模式。 例如，

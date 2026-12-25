@@ -1,5 +1,5 @@
 {
-  "name": "exceljs",
+  "name": "@hardcodevibes/exceljs",
   "version": "4.4.0",
   "description": "Excel Workbook Manager - Read and Write xlsx and csv Files.",
   "private": false,
@@ -10,7 +10,11 @@
   },
   "repository": {
     "type": "git",
-    "url": "https://github.com/exceljs/exceljs.git"
+    "url": "git+https://github.com/HardCodeVibes/exceljs.git"
+  },
+  "homepage": "https://github.com/HardCodeVibes/exceljs/tree/hcv-main#readme",
+  "publishConfig": {
+    "access": "public"
   },
   "engines": {
     "node": ">=8.3.0"
@@ -54,9 +58,7 @@
     "benchmark": "node --expose-gc benchmark",
     "benchmark:debug": "node --expose-gc --inspect-brk --trace-deopt benchmark",
     "build": "grunt build",
-    "install-build": "npm install && grunt build",
-    "preversion": "npm run clean && npm run build && npm run test:version",
-    "postversion": "git push --no-verify && git push --tags --no-verify"
+    "install-build": "npm install && grunt build"
   },
   "husky": {
     "hooks": {
