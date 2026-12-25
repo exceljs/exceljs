@@ -88,7 +88,7 @@ Auslöser: Push eines Tags `v*`. Standardrechte: `contents: read`. Actions per C
 - Nur `stage` kann sich bei npm anmelden, und dort wird kein Projektcode ausgeführt.
 - Kein Cache im Release-Workflow.
 - Node 24 (aktuell mit npm 11.21.3, Staging braucht mindestens 11.15.0).
-- Vorabversionen wie `v4.5.0-beta.1` erhalten den npm-Tag `next` und gelten auf GitHub als Pre-Release.
+- Vorabversionen wie `v5.0.0-rc0` gelten auf GitHub als Pre-Release. Solange auf npm keine stabile Version existiert, erhalten sie den npm-Tag `latest`, danach `next`.
 
 ### `.github/workflows/tests.yml`
 

@@ -1,6 +1,6 @@
 {
   "name": "@hardcodevibes/exceljs",
-  "version": "4.4.1",
+  "version": "5.0.0-rc0",
   "description": "Excel Workbook Manager - Read and Write xlsx and csv Files.",
   "private": false,
   "license": "MIT",
@@ -43,7 +43,7 @@
     "test:integration": "mocha --require spec/config/setup spec/integration --recursive",
     "test:end-to-end": "mocha --require spec/config/setup spec/end-to-end --recursive",
     "test:browser": "if [ ! -f .disable-test-browser ]; then npm run build && npm run test:jasmine; fi",
-    "test:jasmine": "grunt jasmine",
+    "test:jasmine": "node spec/config/run-browser-spec.js",
     "test:unit:es5": "export EXCEL_BUILD=es5 && npm run test:unit",
     "test:integration:es5": "export EXCEL_BUILD=es5 && npm run test:integration",
     "test:end-to-end:es5": "export EXCEL_BUILD=es5 && npm run test:end-to-end",
@@ -105,8 +105,8 @@
     "readable-stream": "3.6.2",
     "saxes": "5.0.1",
     "tmp": "0.2.7",
-    "unzipper": "0.10.14",
-    "uuid": "8.3.2"
+    "unzipper": "0.12.5",
+    "uuid": "11.1.1"
   },
   "devDependencies": {
     "@babel/cli": "7.29.20",
@@ -129,26 +129,39 @@
     "eslint-plugin-import": "2.32.0",
     "eslint-plugin-node": "11.1.0",
     "express": "4.22.3",
-    "got": "9.6.0",
+    "got": "11.8.6",
     "grunt": "1.6.3",
     "grunt-babel": "8.0.0",
     "grunt-browserify": "5.3.0",
     "grunt-contrib-copy": "1.0.0",
-    "grunt-contrib-jasmine": "2.2.0",
-    "grunt-contrib-watch": "1.1.0",
     "grunt-exorcise": "2.1.1",
     "grunt-terser": "1.0.0",
     "husky": "4.3.8",
+    "jasmine-core": "7.1.0",
     "lint-staged": "10.5.4",
-    "mocha": "7.2.0",
+    "mocha": "12.0.3",
     "prettier-eslint": "11.0.0",
     "prettier-eslint-cli": "5.0.1",
+    "puppeteer": "26.3.0",
     "regenerator-runtime": "0.13.11",
     "sax": "1.8.1",
     "ts-node": "8.10.2",
     "typescript": "3.9.10"
   },
   "overrides": {
-    "yauzl": "3.4.0"
+    "exorcist": "2.0.0",
+    "flatted": "3.6.1",
+    "external-editor": {
+      "tmp": "0.2.7"
+    },
+    "@typescript-eslint/typescript-estree": {
+      "semver": "5.7.3"
+    },
+    "watchify": "4.0.0",
+    "xml2js": "0.6.2",
+    "mocha": {
+      "glob": "15.0.12",
+      "minimatch": "11.0.23"
+    }
   }
 }

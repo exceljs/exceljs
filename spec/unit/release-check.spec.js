@@ -2,16 +2,27 @@ const {resolveRelease} = require('../../.github/scripts/release-check');
 
 describe('release-check', () => {
   it('takes a stable version from the tag and leaves the npm tag empty, so npm guards "latest"', () => {
-    expect(resolveRelease('v4.4.0')).to.deep.equal({
+    expect(resolveRelease('v4.4.0', [])).to.deep.equal({
       version: '4.4.0',
       npmTag: '',
       prerelease: false,
     });
   });
-  it('sends prereleases to "next"', () => {
-    expect(resolveRelease('v4.5.0-beta.1')).to.deep.equal({
-      version: '4.5.0-beta.1',
+  it('sends prereleases to "next" once a stable version is published', () => {
+    expect(
+      resolveRelease('v5.1.0-beta.1', ['5.0.0-rc0', '5.0.0'])
+    ).to.deep.equal({
+      version: '5.1.0-beta.1',
       npmTag: 'next',
+      prerelease: true,
+    });
+  });
+  it('makes prereleases the default install while there is no stable version', () => {
+    expect(
+      resolveRelease('v5.0.0-rc0', ['0.0.0-stage', '4.4.0-rc.0'])
+    ).to.deep.equal({
+      version: '5.0.0-rc0',
+      npmTag: 'latest',
       prerelease: true,
     });
   });
@@ -29,7 +40,7 @@ describe('release-check', () => {
       '',
       undefined,
     ].forEach(tag => {
-      expect(() => resolveRelease(tag), String(tag)).to.throw(
+      expect(() => resolveRelease(tag, []), String(tag)).to.throw(
         'Invalid release tag'
       );
     });
