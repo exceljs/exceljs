@@ -39,6 +39,34 @@ jobs:
         env:
           CI: true
 
+  # The test tools need newer versions, so only the installed package is checked here.
+  compatibility:
+    timeout-minutes: 10
+    name: Package on Node v${{ matrix.node-version }}
+    strategy:
+      fail-fast: false
+      matrix:
+        node-version: [18.x, 20.x]
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Use Node.js ${{ matrix.node-version }}
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: ${{ matrix.node-version }}
+          package-manager-cache: false
+      - name: Install the package as a user would
+        run: |
+          mkdir "$RUNNER_TEMP/consumer"
+          npm pack --ignore-scripts --pack-destination "$RUNNER_TEMP"
+          cd "$RUNNER_TEMP/consumer"
+          npm init --yes
+          npm install --engine-strict ../*.tgz
+      - name: Run the smoke test
+        run: node "$GITHUB_WORKSPACE/.github/scripts/smoke-test.js"
+        working-directory: ${{ runner.temp }}/consumer
+
   benchmark:
     timeout-minutes: 15
     name: Measure performance impact of changes

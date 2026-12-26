@@ -1,6 +1,6 @@
 {
   "name": "@hardcodevibes/exceljs",
-  "version": "5.0.0-rc0",
+  "version": "5.0.1",
   "description": "Excel Workbook Manager - Read and Write xlsx and csv Files.",
   "private": false,
   "license": "MIT",
@@ -17,7 +17,7 @@
     "access": "public"
   },
   "engines": {
-    "node": ">=8.3.0"
+    "node": ">=18"
   },
   "main": "./excel.js",
   "browser": "./dist/exceljs.min.js",

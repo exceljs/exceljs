@@ -180,7 +180,7 @@ const ExcelJS = require('@hardcodevibes/exceljs');
 
 ## ES5 导入[⬆](#目录)<!-- Link generated with jump2header -->
 
-要使用 ES5 编译代码，请使用 *dist/es5* 路径。
+要使用 ES5 编译代码，请使用 *dist/es5* 路径。在 Node.js 中，ExcelJS 需要 18 或更高版本。
 
 ```javascript
 const ExcelJS = require('@hardcodevibes/exceljs/dist/es5');

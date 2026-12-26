@@ -184,7 +184,7 @@ const ExcelJS = require('@hardcodevibes/exceljs');
 
 ## ES5 Imports[⬆](#contents)<!-- Link generated with jump2header -->
 
-To use the ES5 transpiled code, for example for node.js versions older than 10, use the dist/es5 path.
+To use the ES5 transpiled code, for example for older bundlers, use the dist/es5 path. In Node.js, ExcelJS requires version 18 or later.
 
 ```javascript
 const ExcelJS = require('@hardcodevibes/exceljs/dist/es5');
