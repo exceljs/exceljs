@@ -102,6 +102,16 @@ const expectations = [
     tests: ['render', 'parse'],
   },
   {
+    title: 'Duplicate Values',
+    create() {
+      return new CfRuleXform();
+    },
+    preparedModel: {type: 'duplicateValues', dxfId: 0, priority: 2},
+    xml: '<cfRule type="duplicateValues" dxfId="0" priority="2" />',
+    parsedModel: {type: 'duplicateValues', dxfId: 0, priority: 2},
+    tests: ['render', 'parse'],
+  },
+  {
     title: 'Above Average',
     create() {
       return new CfRuleXform();
