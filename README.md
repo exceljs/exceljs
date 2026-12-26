@@ -1793,6 +1793,7 @@ worksheet.addConditionalFormatting({
 | cellIs       | Compares cell value with supplied formula using specified operator |
 | top10        | Applies formatting to cells with values in top (or bottom) ranges |
 | aboveAverage | Applies formatting to cells with values above (or below) average |
+| duplicateValues | Applies formatting to cells with values that occur more than once in the range |
 | colorScale   | Applies a coloured background to cells based on where their values lie in the range |
 | iconSet      | Adds one of a range of icons to cells based on value |
 | containsText | Applies formatting based on whether cell a specific text |
@@ -1846,6 +1847,14 @@ worksheet.addConditionalFormatting({
 | priority      | Y        | &lt;auto&gt;  | determines priority ordering of styles |
 | aboveAverage  | Y        | false   | if true, the rank field is a percentage, not an absolute |
 | style         |          |         | style structure to apply if the comparison returns true |
+
+### Duplicate Values[⬆](#contents)<!-- Link generated with jump2header -->
+
+| Field         | Optional | Default | Description |
+| ------------- | -------- | ------- | ----------- |
+| type          |          |         | 'duplicateValues' |
+| priority      | Y        | &lt;auto&gt;  | determines priority ordering of styles |
+| style         |          |         | style to apply to duplicate values |
 
 ### Color Scale[⬆](#contents)<!-- Link generated with jump2header -->
 

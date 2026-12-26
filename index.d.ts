@@ -1040,6 +1040,10 @@ export interface AboveAverageRuleType extends ConditionalFormattingBaseRule {
 	aboveAverage: boolean;
 }
 
+export interface DuplicateValuesRuleType extends ConditionalFormattingBaseRule {
+	type: 'duplicateValues';
+}
+
 export interface ColorScaleRuleType extends ConditionalFormattingBaseRule {
 	type: 'colorScale';
 	cfvo?: Cvfo[];
@@ -1081,7 +1085,7 @@ export interface DataBarRuleType extends ConditionalFormattingBaseRule {
 }
 
 export type ConditionalFormattingRule = ExpressionRuleType | CellIsRuleType | Top10RuleType | AboveAverageRuleType | ColorScaleRuleType | IconSetRuleType
-	| ContainsTextRuleType | TimePeriodRuleType | DataBarRuleType;
+	| ContainsTextRuleType | TimePeriodRuleType | DataBarRuleType | DuplicateValuesRuleType;
 
 
 export type RowValues = CellValue[] | { [key: string]: CellValue } | undefined | null; 
