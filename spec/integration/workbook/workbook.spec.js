@@ -448,6 +448,18 @@ describe('Workbook', () => {
         });
     });
 
+    it('writes the text of rich text cells to CSV', async () => {
+      const wb = new ExcelJS.Workbook();
+      const ws = wb.addWorksheet('Sheet1');
+      ws.getCell('A1').value = {
+        richText: [{text: 'Hello, '}, {font: {bold: true}, text: 'world'}],
+      };
+      ws.getCell('B1').value = 'plain';
+
+      const csv = await wb.csv.writeBuffer();
+      expect(csv.toString()).to.equal('"Hello, world",plain');
+    });
+
     it('csv file', function() {
       this.timeout(5000);
 
