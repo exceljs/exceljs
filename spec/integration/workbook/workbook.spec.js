@@ -448,6 +448,19 @@ describe('Workbook', () => {
         });
     });
 
+    it('keeps leading and intermediate empty rows in CSV by default', async () => {
+      const wb = new ExcelJS.Workbook();
+      const sheet = wb.addWorksheet();
+      sheet.getCell('A3').value = 'first';
+      sheet.getCell('A5').value = 'second';
+
+      const csv = await wb.csv.writeBuffer();
+      expect(csv.toString()).to.equal('\n\nfirst\n\nsecond');
+
+      const compact = await wb.csv.writeBuffer({includeEmptyRows: false});
+      expect(compact.toString()).to.equal('first\nsecond');
+    });
+
     it('csv file', function() {
       this.timeout(5000);
 
