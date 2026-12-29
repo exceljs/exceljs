@@ -149,6 +149,50 @@ const expectations = [
     `,
     tests: ['render', 'parse'],
   },
+  {
+    title: 'one rectangle across row and column digit boundaries',
+    create: () => new DataValidationsXform(),
+    preparedModel: {
+      Z9: {type: 'whole', operator: 'between', formulae: [0, 'B2']},
+      Z10: {type: 'whole', operator: 'between', formulae: [0, 'B2']},
+      AA9: {type: 'whole', operator: 'between', formulae: [0, 'B2']},
+      AA10: {type: 'whole', operator: 'between', formulae: [0, 'B2']},
+    },
+    get parsedModel() {
+      return this.preparedModel;
+    },
+    xml: `
+      <dataValidations count="1">
+        <dataValidation type="whole" sqref="Z9:AA10">
+          <formula1>0</formula1>
+          <formula2>B2</formula2>
+        </dataValidation>
+      </dataValidations>
+    `,
+    tests: ['render', 'parse'],
+  },
+  {
+    title: 'does not reuse a cell when expanding an L-shaped validation',
+    create: () => new DataValidationsXform(),
+    preparedModel: {
+      A2: {type: 'whole', operator: 'between', formulae: [0, 4]},
+      B1: {type: 'whole', operator: 'between', formulae: [0, 4]},
+      B2: {type: 'whole', operator: 'between', formulae: [0, 4]},
+    },
+    xml: `
+      <dataValidations count="2">
+        <dataValidation type="whole" sqref="A2:B2">
+          <formula1>0</formula1>
+          <formula2>4</formula2>
+        </dataValidation>
+        <dataValidation type="whole" sqref="B1">
+          <formula1>0</formula1>
+          <formula2>4</formula2>
+        </dataValidation>
+      </dataValidations>
+    `,
+    tests: ['render'],
+  },
 ];
 
 describe('DataValidationsXform', () => {
