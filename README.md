@@ -340,8 +340,11 @@ workbook.eachSheet(function(worksheet, sheetId) {
   // ...
 });
 
-// fetch sheet by name
+// Worksheet names are case-sensitive by default.
 const worksheet = workbook.getWorksheet('My Sheet');
+
+// Match the name check used by addWorksheet before adding a new sheet.
+const existing = workbook.getWorksheet('my sheet', { caseInsensitive: true });
 
 // fetch sheet by id
 // INFO: Be careful when using it!

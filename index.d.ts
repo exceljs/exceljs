@@ -1761,6 +1761,7 @@ export class Workbook {
 	/**
 	 * fetch sheet by name or id
 	 */
+	getWorksheet(name: string, options: { caseInsensitive?: boolean }): Worksheet | undefined;
 	getWorksheet(indexOrName?: number | string): Worksheet | undefined;
 
 	/**
