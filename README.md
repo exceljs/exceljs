@@ -1291,6 +1291,10 @@ column.
 | totalsRowFunction  | Name of the totals function | N | 'none' |
 | totalsRowFormula   | Optional formula for custom functions | N |   |
 
+Table column names must be unique within a table. ExcelJS adds a numeric suffix to
+repeated names, ignoring case and reserving names supplied later in the table.
+For example, `Cost`, `Cost`, `Cost1` become `Cost`, `Cost2`, `Cost1`.
+
 ### Totals Functions[⬆](#contents)<!-- Link generated with jump2header -->
 
 The following table list the valid values for the totalsRowFunction property
