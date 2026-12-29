@@ -199,6 +199,20 @@ describe('Workbook', () => {
     expect(wb.getWorksheet('w00t')).to.equal(undefined);
   });
 
+  it('can look up a worksheet using the same casing rules as addWorksheet', () => {
+    const wb = new Excel.Workbook();
+    const first = wb.addWorksheet('First');
+    const sheet = wb.addWorksheet('Relatório');
+    wb.removeWorksheet(first.id);
+
+    expect(wb.getWorksheet('relatório')).to.equal(undefined);
+    expect(wb.getWorksheet('relatório', {caseInsensitive: false})).to.equal(undefined);
+    expect(wb.getWorksheet('RELATÓRIO', {caseInsensitive: true})).to.equal(sheet);
+    expect(wb.getWorksheet('missing', {caseInsensitive: true})).to.equal(undefined);
+    expect(wb.getWorksheet(sheet.id)).to.equal(sheet);
+    expect(() => wb.addWorksheet('RELATÓRIO')).to.throw(/already exists/);
+  });
+
   it('returns undefined for sheet 0', () => {
     const wb = new Excel.Workbook();
     wb.addWorksheet('first');
