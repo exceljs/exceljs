@@ -448,6 +448,23 @@ describe('Workbook', () => {
         });
     });
 
+    it('preserves zero and false formula results in CSV and leaves missing results empty', async () => {
+      const wb = new ExcelJS.Workbook();
+      const sheet = wb.addWorksheet('Results');
+      sheet.addRow([
+        0,
+        {formula: '1-1', result: 0},
+        false,
+        {formula: '1=2', result: false},
+        {formula: '1+1'},
+        {formula: '1+2', result: 3},
+        {sharedFormula: 'B1', result: 0},
+      ]);
+
+      const csv = await wb.csv.writeBuffer();
+      expect(csv.toString()).to.equal('0,0,false,false,,3,0');
+    });
+
     it('csv file', function() {
       this.timeout(5000);
 
