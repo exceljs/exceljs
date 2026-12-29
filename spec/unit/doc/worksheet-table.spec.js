@@ -86,6 +86,32 @@ describe('Worksheet', () => {
       checkTable('A1', ws, values);
     });
 
+    it('keeps the first header when a column definition is reused', () => {
+      const wb = new Excel.Workbook();
+      const ws = wb.addWorksheet('Data');
+      const shared = {name: 'Price'};
+      ws.addTable({
+        name: 'Prices',
+        ref: 'A1',
+        columns: [{name: 'Price'}, shared, shared],
+        rows: [[1, 2, 3]],
+      });
+      expect(ws.getRow(1).values.slice(1)).to.deep.equal(['Price', 'Price1', 'Price2']);
+    });
+
+    it('uses the unique header in totals when a column is renamed', () => {
+      const wb = new Excel.Workbook();
+      const ws = wb.addWorksheet('Data');
+      const table = addTable('A1', ws);
+      const column = table.getColumn(1);
+
+      column.name = 'Date';
+      table.commit();
+      expect(column.name).to.equal('Date1');
+      expect(ws.getCell('B1').value).to.equal('Date1');
+      expect(ws.getCell('B6').formula).to.equal('SUBTOTAL(104,TestTable[Date1])');
+    });
+
     it('removes header', () => {
       const wb = new Excel.Workbook();
       const ws = wb.addWorksheet('blort');
