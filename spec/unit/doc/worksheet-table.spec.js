@@ -86,6 +86,18 @@ describe('Worksheet', () => {
       checkTable('A1', ws, values);
     });
 
+    it('updates the display name without renaming the table', () => {
+      const wb = new Excel.Workbook();
+      const ws = wb.addWorksheet('blort');
+      const table = addTable('A1', ws);
+
+      expect(table.displayName).to.equal('TestTable');
+      table.displayName = 'Sales';
+      expect(table.displayName).to.equal('Sales');
+      expect(table.model.displayName).to.equal('Sales');
+      expect(table.name).to.equal('TestTable');
+    });
+
     it('removes header', () => {
       const wb = new Excel.Workbook();
       const ws = wb.addWorksheet('blort');
