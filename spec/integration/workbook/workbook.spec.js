@@ -617,6 +617,34 @@ describe('Workbook', () => {
         });
     });
 
+    it('preserves workbook and sheet scopes for the same defined name', async () => {
+      const wb = new ExcelJS.Workbook();
+      wb.addWorksheet('North');
+      wb.addWorksheet('South');
+      const names = [
+        {name: 'Input', ranges: ['South!$C$1']},
+        {name: 'Input', localSheetId: 0, ranges: ['North!$A$1:$B$1']},
+        {name: 'Input', localSheetId: 1, ranges: ['South!$A$1:$B$1']},
+        // A local name can refer to cells on another sheet.
+        {name: 'Tax', localSheetId: 0, ranges: ['South!$D$1']},
+      ];
+      wb.definedNames.model = names;
+
+      const copy = new ExcelJS.Workbook();
+      await copy.xlsx.load(await wb.xlsx.writeBuffer());
+
+      expect(copy.definedNames.model).to.have.deep.members(names);
+      expect(copy.getWorksheet('North').getCell('B1').names).to.deep.equal(['Input']);
+      expect(copy.getWorksheet('South').getCell('A1').names).to.deep.equal(['Input']);
+      expect(copy.definedNames.getRanges('Input').ranges).to.deep.equal(['South!$C$1']);
+
+      copy.removeWorksheet('North');
+      expect(copy.definedNames.model).to.deep.equal([
+        {name: 'Input', ranges: ['South!$C$1']},
+        {name: 'Input', localSheetId: 0, ranges: ['South!$A$1:$B$1']},
+      ]);
+    });
+
     describe('Duplicate Rows', () => {
       it('Duplicate rows with styles properly', () => {
         const fileDuplicateRowTestFile =
