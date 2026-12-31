@@ -39,6 +39,13 @@ describe('utils', () => {
   });
 
   describe('dateToExcel', () => {
+    it('accounts for the fictitious leap day in the 1900 date system', () => {
+      expect(utils.dateToExcel(new Date(Date.UTC(1900, 0, 1)))).to.equal(1);
+      expect(utils.dateToExcel(new Date(Date.UTC(1900, 1, 28, 12)))).to.equal(59.5);
+      expect(utils.dateToExcel(new Date(Date.UTC(1900, 2, 1)))).to.equal(61);
+      expect(utils.dateToExcel(new Date(Date.UTC(1904, 0, 2)), true)).to.equal(1);
+    });
+
     it('should convert date to excel properly', () => {
       const myDate = new Date(Date.UTC(2017, 11, 15, 17, 0, 0, 0));
 
@@ -49,6 +56,19 @@ describe('utils', () => {
   });
 
   describe('excelToDate', () => {
+    it('reads dates before March 1900 without shifting time-only values', () => {
+      expect(utils.excelToDate(0.5)).to.deep.equal(new Date(Date.UTC(1899, 11, 30, 12)));
+      expect(utils.excelToDate(1)).to.deep.equal(new Date(Date.UTC(1900, 0, 1)));
+      expect(utils.excelToDate(59.5)).to.deep.equal(new Date(Date.UTC(1900, 1, 28, 12)));
+      expect(utils.excelToDate(61)).to.deep.equal(new Date(Date.UTC(1900, 2, 1)));
+      expect(utils.excelToDate(1, true)).to.deep.equal(new Date(Date.UTC(1904, 0, 2)));
+    });
+
+    it('still maps the fictitious February 29 to February 28', () => {
+      expect(utils.excelToDate(60)).to.deep.equal(new Date(Date.UTC(1900, 1, 28)));
+      expect(utils.excelToDate(60.5)).to.deep.equal(new Date(Date.UTC(1900, 1, 28, 12)));
+    });
+
     it('should round to the nearest millisecond when parsing excel date', () => {
       const myDate = new Date(Date.UTC(2017, 11, 15, 17, 0, 0, 0));
       const excelDate = utils.dateToExcel(myDate, false);
