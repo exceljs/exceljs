@@ -135,6 +135,42 @@ describe('DefinedNames', () => {
     expect(dn.getNames('blort!A1')).to.deep.equal(['bar']);
   });
 
+  it('updates local ranges without losing their scope', () => {
+    const dn = new DefinedNames();
+    dn.model = [
+      {name: 'Cost', localSheetId: 0, ranges: ['East!$A$1:$B$1']},
+      {name: 'Cost', localSheetId: 1, ranges: ['West!$A$1']},
+    ];
+
+    dn.remove('East!A1', 'Cost');
+    dn.spliceRows('East', 1, 0, 1);
+    dn.spliceColumns('East', 1, 0, 1);
+    expect(dn.model).to.have.deep.members([
+      {name: 'Cost', localSheetId: 0, ranges: ['East!$C$2']},
+      {name: 'Cost', localSheetId: 1, ranges: ['West!$A$1']},
+    ]);
+
+    dn.removeAllNames({sheetName: 'West', row: 1, col: 1});
+    const cells = [];
+    dn.forEach((name, cell) => cells.push([name, cell.sheetName, cell.address]));
+    expect(cells).to.deep.equal([['Cost', 'East', 'C2']]);
+
+    dn.model = [];
+    expect(dn.getNames('East!C2')).to.deep.equal([]);
+  });
+
+  it('keeps distinct scopes pointing at the same cell without duplicating its name', () => {
+    const dn = new DefinedNames();
+    const names = [
+      {name: 'Rate', localSheetId: 1, ranges: ['Tax!$A$1']},
+      {name: 'Rate', localSheetId: 0, ranges: ['Tax!$A$1']},
+      {name: 'Rate', ranges: ['Tax!$A$1']},
+    ];
+    dn.model = names;
+    expect(dn.getNames('Tax!A1')).to.deep.equal(['Rate']);
+    expect(dn.model).to.have.deep.members(names);
+  });
+
   it('skips values with invalid range', () => {
     const dn = new DefinedNames();
     dn.model = [

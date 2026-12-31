@@ -1654,6 +1654,8 @@ export interface CellMatrix {
 export interface DefinedNamesRanges {
 	name: string;
 	ranges: string[];
+	/** Zero-based sheet position for a worksheet-scoped name. */
+	localSheetId?: number;
 }
 
 export type DefinedNamesModel = DefinedNamesRanges[];
