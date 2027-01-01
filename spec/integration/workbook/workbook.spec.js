@@ -465,6 +465,30 @@ describe('Workbook', () => {
       expect(csv.toString()).to.equal('0,0,false,false,,3,0');
     });
 
+    it('repeats cached formula results across merged cells in CSV', async () => {
+      const wb = new ExcelJS.Workbook();
+      const sheet = wb.addWorksheet('Results');
+      sheet.getCell('A1').value = {formula: '1+0', result: 1};
+      sheet.mergeCells('A1:B1');
+      sheet.getCell('A2').value = {formula: '1-1', result: 0};
+      sheet.mergeCells('A2:B2');
+
+      const csv = await wb.csv.writeBuffer();
+      expect(csv.toString()).to.equal('1,1\n0,0');
+    });
+
+    it('uses the merged master for a shared formula in a later CSV row', async () => {
+      const wb = new ExcelJS.Workbook();
+      const sheet = wb.addWorksheet('Results');
+      sheet.addRow(['first', {formula: 'A1="first"', result: true}]);
+      sheet.addRow(['second', {sharedFormula: 'B1', result: false}]);
+      sheet.mergeCells('B2:B3');
+      sheet.getCell('A3').value = 'third';
+
+      const csv = await wb.csv.writeBuffer();
+      expect(csv.toString()).to.equal('first,true\nsecond,false\nthird,false');
+    });
+
     it('csv file', function() {
       this.timeout(5000);
 
