@@ -709,11 +709,16 @@ dobCol.eachCell({ includeEmpty: true }, function(cell, rowNumber) {
   // ...
 });
 
-// add a column of new values
-worksheet.getColumn(6).values = [1,2,3,4,5];
+// If index 0 exists, it maps to row 1 (even if its value is undefined).
+worksheet.getColumn(6).values = [1,2,3,4,5]; // F1 through F5
 
-// add a sparse column of values
-worksheet.getColumn(7).values = [,,2,3,,5,,7,,,,11];
+// Omit index 0 to use row numbers as indices. Holes leave existing cells unchanged.
+worksheet.getColumn(7).values = [,,2,3,,5,,7,,,,11]; // G2, G3, G5, G7, G11
+
+// Reading values always returns a sparse array indexed by row number.
+const columnValues = worksheet.getColumn(6).values;
+console.log(columnValues[1]); // 1 (F1)
+console.log(columnValues[5]); // 5 (F5)
 
 // cut one or more columns (columns to the right are shifted left)
 // If column properties have been defined, they will be cut or moved accordingly
