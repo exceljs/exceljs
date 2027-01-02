@@ -239,6 +239,20 @@ const expectations = [
     tests: ['render', 'renderIn', 'parse'],
   },
   {
+    title: 'Context-dependent reading order does not force left to right',
+    create: () => new AlignmentXform(),
+    xml: '<alignment readingOrder="0"/>',
+    parsedModel: null,
+    tests: ['parse'],
+  },
+  {
+    title: 'Context-dependent reading order preserves other alignment settings',
+    create: () => new AlignmentXform(),
+    xml: '<alignment horizontal="right" readingOrder="0"/>',
+    parsedModel: {horizontal: 'right'},
+    tests: ['parse'],
+  },
+  {
     title: 'Reading Order [Left To Right]',
     create: () => new AlignmentXform(),
     preparedModel: {readingOrder: 'ltr'},
